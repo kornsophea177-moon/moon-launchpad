@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: moon-launchpad
+    name: moonpad
     runtime: docker
     plan: starter
     healthCheckPath: /up
