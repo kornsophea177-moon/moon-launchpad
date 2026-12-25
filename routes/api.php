@@ -8,3 +8,4 @@ Route::get('/tokens', [TokenApiController::class, 'tokens']);
 Route::get('/tokens/{token}', [TokenApiController::class, 'show']);
 Route::get('/tokens/{token}/solidity', [TokenApiController::class, 'solidity']);
 Route::get('/pools', [TokenApiController::class, 'pools']);
+Route::get('/community', [TokenApiController::class, 'community']);

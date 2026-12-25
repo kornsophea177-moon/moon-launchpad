@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Chain;
+use App\Models\CommunityPost;
 use App\Models\LaunchPool;
 use App\Models\Token;
 use Illuminate\Http\JsonResponse;
@@ -56,6 +57,16 @@ class TokenApiController extends Controller
     {
         return response()->json(
             LaunchPool::with(['token.chain'])->latest()->paginate(20)
+        );
+    }
+
+    public function community(): JsonResponse
+    {
+        return response()->json(
+            CommunityPost::with(['user:id,name,role', 'token:id,name,symbol,slug'])
+                ->orderByDesc('is_pinned')
+                ->latest()
+                ->paginate(20)
         );
     }
 }

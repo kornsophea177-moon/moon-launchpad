@@ -449,5 +449,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->call(CommunityPostSeeder::class);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CommunityPost;
 use App\Models\LaunchPool;
 use App\Models\Token;
 use Inertia\Inertia;
@@ -31,6 +32,15 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
+        $latestPosts = CommunityPost::with([
+            'user:id,name,role',
+            'token:id,name,symbol,slug,logo_gradient,logo_url',
+        ])
+            ->orderByDesc('is_pinned')
+            ->latest()
+            ->take(3)
+            ->get();
+
         $stats = [
             'tokens_launched' => Token::where('status', '!=', 'draft')->count(),
             'total_market_cap' => (float) Token::sum('market_cap_usd'),
@@ -38,12 +48,14 @@ class HomeController extends Controller
             'total_holders' => (int) Token::sum('holders_count'),
             'active_pools' => LaunchPool::where('status', 'active')->count(),
             'total_participants' => (int) LaunchPool::sum('participants_count'),
+            'community_posts' => CommunityPost::count(),
         ];
 
         return Inertia::render('Home', [
             'featuredTokens' => $featuredTokens,
             'trendingTokens' => $trendingTokens,
             'activePools' => $activePools,
+            'latestPosts' => $latestPosts,
             'stats' => $stats,
         ]);
     }

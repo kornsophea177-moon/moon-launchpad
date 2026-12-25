@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CommunityPostController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\HomeController;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/explore', [ExploreController::class, 'index'])->name('explore');
 Route::get('/launches', [LaunchPoolController::class, 'index'])->name('launches.index');
+Route::get('/community', [CommunityPostController::class, 'index'])->name('community.index');
 
 // Wallet endpoints (callable for MetaMask connection & nonce generation)
 Route::post('/wallet/nonce', [WalletController::class, 'nonce'])->name('wallet.nonce');
@@ -41,6 +43,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/tokens/{token}', [TokenController::class, 'destroy'])->name('tokens.destroy');
 
     Route::post('/pools/{pool}/finalize', [LaunchPoolController::class, 'finalize'])->name('pools.finalize');
+
+    Route::post('/community', [CommunityPostController::class, 'store'])->name('community.store');
+    Route::post('/community/{post}/like', [CommunityPostController::class, 'toggleLike'])->name('community.like');
+    Route::post('/community/{post}/comments', [CommunityPostController::class, 'storeComment'])->name('community.comments.store');
+    Route::delete('/community/{post}', [CommunityPostController::class, 'destroy'])->name('community.destroy');
+    Route::delete('/community/comments/{comment}', [CommunityPostController::class, 'destroyComment'])->name('community.comments.destroy');
 });
 
 // Public token detail, Solidity download & pool contribution (wallet required)

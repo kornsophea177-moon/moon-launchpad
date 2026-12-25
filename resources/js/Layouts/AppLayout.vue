@@ -3,17 +3,19 @@ import { watch, onMounted, computed, ref } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
 import {
     Rocket, Compass, Flame, LayoutDashboard, Wallet, LogOut,
-    Menu, X, ChevronDown, ShieldCheck, ExternalLink
+    Menu, X, ChevronDown, ShieldCheck, ExternalLink, Sun, Moon, MessageCircle
 } from 'lucide-vue-next';
 import { useWallet } from '@/composables/useWallet';
 import { useToast } from '@/composables/useToast';
 import { shortenAddress } from '@/utils/format';
+import { useTheme } from '@/composables/useTheme';
 import ToastContainer from '@/Components/ToastContainer.vue';
 import WalletModal from '@/Components/WalletModal.vue';
 
 const page = usePage();
 const wallet = useWallet();
 const toast = useToast();
+const { isDark, toggleTheme } = useTheme();
 
 const mobileOpen = ref(false);
 const userMenuOpen = ref(false);
@@ -39,6 +41,7 @@ onMounted(() => {
 const navItems = [
     { label: 'Explore', href: '/explore', icon: Compass },
     { label: 'Launches', href: '/launches', icon: Flame },
+    { label: 'Community', href: '/community', icon: MessageCircle },
     { label: 'Create Token', href: '/tokens/create', icon: Rocket },
 ];
 
@@ -107,6 +110,11 @@ function logout() {
 
                     <!-- Right Actions -->
                     <div class="hidden md:flex items-center gap-2.5">
+                        <button @click="toggleTheme" class="btn-ghost" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+                            <Sun v-if="isDark" class="h-4 w-4" />
+                            <Moon v-else class="h-4 w-4" />
+                            <span class="hidden lg:inline">{{ isDark ? 'Light mode' : 'Dark mode' }}</span>
+                        </button>
                         <!-- Wallet Connect Button -->
                         <button
                             v-if="!wallet.isConnected.value"
@@ -204,6 +212,11 @@ function logout() {
 
             <!-- Mobile Drawer -->
             <div v-if="mobileOpen" class="md:hidden border-t border-white/[0.07] bg-obsidian-900/95 px-4 py-4 space-y-2">
+                <button @click="toggleTheme" class="btn-secondary w-full" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+                    <Sun v-if="isDark" class="h-4 w-4" />
+                    <Moon v-else class="h-4 w-4" />
+                    {{ isDark ? 'Light mode' : 'Dark mode' }}
+                </button>
                 <Link
                     v-for="item in navItems"
                     :key="item.href"
